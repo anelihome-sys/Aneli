@@ -117,60 +117,97 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @page { size: A4 landscape; margin: 0; }
-:root{ --ink:#241f19; --soft:#6d6153; --gold:#a9823f; --line:#d9c9a8; --gap:9mm; }
+:root{ --ink:#241f19; --soft:#6d6153; --gold:#b08a4a; --gold-l:#d8bd8a; --line:#dccdb0; --dark:#2a231c; }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:297mm;height:210mm}
 body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:lining-nums}
-.sheet{position:relative;width:297mm;height:210mm;overflow:hidden;background:#faf6ee;color:var(--ink)}
-.frame{position:absolute;inset:10mm;border:.25mm solid var(--gold)}
-.frame::after{content:"";position:absolute;inset:1.5mm;border:.12mm solid var(--line)}
+.sheet{position:relative;width:297mm;height:210mm;overflow:hidden;background:#faf6ee;color:var(--ink);display:grid;grid-template-columns:92mm 1fr}
 
-/* Two styles only */
-.big{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:12mm;line-height:1;letter-spacing:.2mm}
-.small{font-family:'Manrope',sans-serif;font-weight:400;font-size:2.6mm;line-height:1.7;letter-spacing:.9mm;text-transform:uppercase;color:var(--soft)}
-
-.content{position:absolute;inset:24mm 34mm 22mm;display:flex;flex-direction:column;align-items:center;text-align:center}
-.stack{display:flex;flex-direction:column;align-items:center;gap:var(--gap)}
-.mono{width:11mm;height:11mm;border:.25mm solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:6mm;padding-bottom:.5mm}
-.rule{width:14mm;height:.25mm;background:var(--gold)}
+/* type system: 3 styles */
+.display{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:30mm;line-height:.9;letter-spacing:.3mm}
+.name{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:9mm;line-height:1.1}
+.small{font-family:'Manrope',sans-serif;font-weight:400;font-size:2.6mm;line-height:1.75;letter-spacing:.9mm;text-transform:uppercase;color:var(--soft)}
 .gold{color:var(--gold)}
-.text{max-width:150mm}
-.foot{width:100%;display:grid;grid-template-columns:1fr 30mm 1fr;align-items:end}
-.foot .l{text-align:left}.foot .r{text-align:right}
-.sigline{width:60mm;height:.2mm;background:var(--ink);margin:0 0 3mm auto}
-.seal{width:30mm;height:30mm}
+
+/* left panel */
+.side{position:relative;background:var(--dark);color:#efe6d6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22mm 12mm 20mm}
+.side::before{content:"";position:absolute;inset:7mm;border:.2mm solid rgba(208,176,122,.45)}
+.side .small{color:#c7b8a1;text-align:center}
+.side .brand{text-align:center;font-family:'Cormorant Garamond',serif;font-size:7mm;letter-spacing:1.6mm;text-transform:uppercase;color:#f3ead9;margin-right:-1.6mm;line-height:1}
+.arch{width:58mm;height:86mm}
+.sideblock{display:flex;flex-direction:column;align-items:center;gap:3mm;position:relative}
+.sideblock .rule{width:10mm;height:.2mm;background:var(--gold-l)}
+
+/* right */
+.main{position:relative;padding:24mm 24mm 20mm 26mm;display:flex;flex-direction:column}
+.main::before{content:"";position:absolute;inset:7mm 7mm 7mm 0;border:.2mm solid var(--line);border-left:none}
+.kick{display:flex;align-items:center;gap:4mm}
+.kick i{display:block;width:12mm;height:.2mm;background:var(--gold)}
+.display{margin-top:7mm}
+.sub{margin-top:6mm}
+.block{margin-top:auto;margin-bottom:auto;padding-top:4mm}
+.block .name{margin-top:3mm}
+.block .text{margin-top:5mm;max-width:150mm}
+.nameRule{width:100%;height:.2mm;background:var(--line);margin-top:4mm;position:relative}
+.nameRule::before{content:"";position:absolute;left:0;top:-.15mm;width:24mm;height:.5mm;background:var(--gold)}
+
+.foot{display:grid;grid-template-columns:1fr 1fr 34mm;gap:10mm;align-items:end}
+.sig .line{height:14mm;border-bottom:.2mm solid var(--ink)}
+.sig .small,.date .small{margin-top:2.5mm}
+.date .val{height:14mm;display:flex;align-items:flex-end;padding-bottom:1mm;border-bottom:.2mm solid var(--ink)}
+
+.stamp{width:34mm;height:34mm;border:.25mm dashed var(--gold-l);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.stamp .small{color:var(--gold-l);margin-right:-.9mm}
 </style>
 </head>
 <body>
 <div class="sheet">
-  <div class="frame"></div>
-  <div class="content">
-    <div class="small">Aneli Interiors · Студия дизайна интерьера</div>
-
-    <div class="stack" style="margin:auto 0">
-      <div class="big">Сертификат</div>
+  <aside class="side">
+    <div class="sideblock">
+      <div class="brand">Aneli Interiors</div>
       <div class="rule"></div>
+      <div class="small">Студия дизайна интерьера</div>
+    </div>
+
+    <svg class="arch" viewBox="0 0 160 240" fill="none" stroke="#d0b07a">
+      <path d="M8 236 V80 A72 72 0 0 1 152 80 V236" stroke-width=".9"/>
+      <path d="M22 236 V82 A58 58 0 0 1 138 82 V236" stroke-width=".5" opacity=".7"/>
+      <path d="M80 24 V236" stroke-width=".35" opacity=".35"/>
+      <path d="M22 140 H138" stroke-width=".35" opacity=".35"/>
+      <line x1="0" y1="236" x2="160" y2="236" stroke-width=".9"/>
+      <circle cx="80" cy="140" r="26" fill="#2a231c" stroke-width=".7"/>
+      <text x="80" y="152" text-anchor="middle" font-family="Cormorant Garamond" font-size="34" fill="#e3c792" stroke="none">A</text>
+    </svg>
+
+    <div class="sideblock">
+      <div class="small">Алматы<br>Казахстан</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="kick small gold"><i></i>Комплектация · Авторский надзор</div>
+    <div class="display">Сертификат</div>
+    <div class="small sub">о прохождении практического курса</div>
+
+    <div class="block">
       <div class="small">Настоящим подтверждается, что</div>
-      <div class="big">Сергеева Мария Сергеевна</div>
-      <div class="small text">прошла практический курс по комплектации проектов<br>и авторскому надзору длительностью 1,5 месяца</div>
+      <div class="name">Сергеева Мария Сергеевна</div>
+      <div class="nameRule"></div>
+      <div class="small text">прошла практический курс по комплектации проектов<br>и&nbsp;авторскому надзору длительностью 1,5 месяца</div>
     </div>
 
     <div class="foot">
-      <div class="small l">Алматы<br>9 декабря 2026 года</div>
-      <svg class="seal" viewBox="0 0 200 200">
-        <defs><path id="cp" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
-        <circle cx="100" cy="100" r="96" fill="none" stroke="#a9823f" stroke-width="1.5"/>
-        <circle cx="100" cy="100" r="58" fill="none" stroke="#a9823f" stroke-width="1"/>
-        <text font-family="Manrope" font-size="13" fill="#a9823f" style="font-variant-numeric:lining-nums">
-          <textPath href="#cp" textLength="458" lengthAdjust="spacing">ANELI INTERIORS · ALMATY · 2026 · </textPath></text>
-        <text x="100" y="118" text-anchor="middle" font-family="Cormorant Garamond" font-size="56" fill="#a9823f">A</text>
-      </svg>
-      <div class="r">
-        <div class="sigline"></div>
+      <div class="date">
+        <div class="val"><span class="small" style="color:var(--ink)">9 декабря 2026 года</span></div>
+        <div class="small">Дата выдачи<br>Алматы</div>
+      </div>
+      <div class="sig">
+        <div class="line"></div>
         <div class="small">Анель Ташбаева<br>Основатель студии</div>
       </div>
+      <div class="stamp"><span class="small">М. П.</span></div>
     </div>
-  </div>
+  </main>
 </div>
 </body>
 </html>
