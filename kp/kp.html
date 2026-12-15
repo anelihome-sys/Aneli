@@ -1,56 +1,61 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,'Times New Roman',serif;color:#2a2420;background:#fff}
-.page{width:210mm;min-height:297mm;padding:18mm 18mm 14mm}
-.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #2a2420;padding-bottom:6mm}
-h1{font-weight:400;font-size:26pt;letter-spacing:.5px}
-.meta{font-family:Helvetica,Arial,sans-serif;font-size:8.5pt;color:#7a6f66;text-align:right;line-height:1.6}
-.grid{display:flex;gap:9mm;margin-top:9mm}
-.photo{width:78mm;height:78mm;object-fit:cover;object-position:50% 38%}
-.spec{flex:1;font-family:Helvetica,Arial,sans-serif;font-size:10pt}
-.spec h2{font-family:Georgia,serif;font-weight:400;font-size:15pt;margin-bottom:5mm}
-.row{display:flex;justify-content:space-between;padding:2.6mm 0;border-bottom:1px solid #e6e0da}
-.row span:first-child{color:#7a6f66}
-.calc{margin-top:10mm;font-family:Helvetica,Arial,sans-serif;font-size:10pt}
+body{font-family:Inter,sans-serif;color:#1c1c1c;background:#fff;font-size:9.5pt;line-height:1.5}
+.page{width:210mm;height:297mm;padding:20mm 20mm 16mm;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:5mm;border-bottom:1.5px solid #1c1c1c}
+h1{font-weight:600;font-size:17pt;letter-spacing:.2px;text-transform:uppercase}
+.meta{font-size:8.5pt;color:#555;text-align:right}
+.meta div{display:flex;justify-content:flex-end;gap:4mm}
+.sec{font-size:8pt;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:#1c1c1c;margin:9mm 0 3mm}
+.grid{display:flex;gap:9mm}
+.ph{width:70mm;height:68mm;overflow:hidden;position:relative;flex:none;border:1px solid #d8d8d8}
+.ph img{position:absolute;width:85mm;left:-6.8mm;top:-13.4mm}
+.spec{flex:1}
+.row{display:flex;justify-content:space-between;padding:2.4mm 0;border-bottom:1px solid #e3e3e3}
+.row span:first-child{color:#555}
+.row span:last-child{font-weight:500}
 table{width:100%;border-collapse:collapse}
-th{font-weight:400;color:#7a6f66;text-align:left;font-size:8.5pt;text-transform:uppercase;letter-spacing:1px;padding-bottom:3mm;border-bottom:1px solid #2a2420}
-td{padding:4mm 0;border-bottom:1px solid #e6e0da}
+th{font-weight:500;color:#555;text-align:left;font-size:8pt;padding:2.5mm 0;border-top:1.5px solid #1c1c1c;border-bottom:1px solid #1c1c1c}
+td{padding:3.5mm 0;border-bottom:1px solid #e3e3e3;vertical-align:top}
 .r{text-align:right}
-.total{display:flex;justify-content:space-between;align-items:baseline;background:#2a2420;color:#f4efe9;padding:6mm 7mm;margin-top:6mm}
-.total b{font-family:Georgia,serif;font-weight:400;font-size:20pt}
-.terms{margin-top:10mm;font-family:Helvetica,Arial,sans-serif;font-size:9.5pt;line-height:1.65}
-.terms h3{font-family:Georgia,serif;font-weight:400;font-size:13pt;margin-bottom:3mm}
-.terms li{list-style:none;padding-left:5mm;position:relative;margin-bottom:1.6mm}
-.terms li:before{content:"—";position:absolute;left:0;color:#9a8c80}
-.note{color:#7a6f66;font-size:8.5pt}
-.valid{margin-top:8mm;padding-top:4mm;border-top:1px solid #2a2420;font-family:Helvetica,Arial,sans-serif;font-size:9pt;display:flex;justify-content:space-between}
+.sub{color:#666;font-size:8.5pt}
+.total{display:flex;justify-content:space-between;padding:3.5mm 0;border-bottom:1.5px solid #1c1c1c;font-weight:600;font-size:11pt}
+.fn{color:#555;font-size:8.5pt;margin-top:2.5mm}
+ol{padding-left:5mm}
+ol li{margin-bottom:1.6mm;padding-left:1mm}
+.foot{margin-top:auto;padding-top:4mm;border-top:1.5px solid #1c1c1c;display:flex;justify-content:space-between;font-size:8.5pt}
+.foot b{font-weight:600;font-size:9.5pt;letter-spacing:.3px}
 </style></head><body><div class="page">
 <div class="top"><h1>Коммерческое предложение</h1>
-<div class="meta">Дата: 15.12.2026<br>Действительно до: 22.12.2026</div></div>
+<div class="meta"><div><span>Дата</span><span>15.12.2026</span></div><div><span>Действительно до</span><span>22.12.2026</span></div></div></div>
 
-<div class="grid"><div style="width:78mm;height:76mm;overflow:hidden;position:relative;flex:none"><img src="parquet.jpg" style="position:absolute;width:95mm;left:-7.6mm;top:-15mm"></div>
-<div class="spec"><h2>Модульный паркет, рисунок «Версаль»</h2>
+<div class="sec">Предмет предложения</div>
+<div class="grid"><div class="ph"><img src="parquet.jpg"></div>
+<div class="spec">
+<div class="row"><span>Наименование</span><span>Модульный паркет «Версаль»</span></div>
 <div class="row"><span>Материал</span><span>Натуральный дуб</span></div>
 <div class="row"><span>Формат модуля</span><span>600 × 600 мм</span></div>
-<div class="row"><span>Верхний слой</span><span>3 мм</span></div>
+<div class="row"><span>Толщина верхнего слоя</span><span>3 мм</span></div>
 <div class="row"><span>Оттенок</span><span>Тёмный каштан</span></div>
-<div class="row"><span>Площадь заказа</span><span>170 м²</span></div>
+<div class="row"><span>Площадь</span><span>170 м²</span></div>
 </div></div>
 
-<div class="calc"><table>
-<tr><th>Наименование</th><th class="r">Кол-во</th><th class="r">Цена за м²</th><th class="r">Сумма</th></tr>
-<tr><td>Модульный паркет 600×600, дуб, тёмный каштан<br><span class="note">с доставкой до г. Алматы</span></td><td class="r">170 м²</td><td class="r">35 000 ₸</td><td class="r">5 950 000 ₸</td></tr>
+<div class="sec">Стоимость</div>
+<table>
+<tr><th style="width:58%">Наименование</th><th class="r">Кол-во</th><th class="r">Цена за м²</th><th class="r">Сумма</th></tr>
+<tr><td>Модульный паркет 600&nbsp;×&nbsp;600&nbsp;мм, дуб, тёмный&nbsp;каштан<br><span class="sub">Доставка до г. Алматы включена</span></td><td class="r">170 м²</td><td class="r">35 000 ₸</td><td class="r">5 950 000 ₸</td></tr>
 </table>
-<div class="total"><span>Итого к оплате</span><b>5 950 000 ₸</b></div>
-<p class="note" style="margin-top:3mm">Площадь рассчитана с запасом 13% на подрезку и обрезки.</p></div>
+<div class="total"><span>Итого</span><span>5 950 000 ₸</span></div>
+<p class="fn">Площадь рассчитана с запасом 13% на подрезку и обрезки.</p>
 
-<div class="terms"><h3>Условия</h3><ul>
+<div class="sec">Условия</div>
+<ol>
 <li>Заказ принимается в работу при 100% предоплате.</li>
 <li>Срок доставки до г. Алматы — 14–18 рабочих дней с момента оплаты.</li>
-<li>Доставка из Алматы в Астану оплачивается отдельно <span class="note">(ориентировочно 100 000 – 150 000 ₸ за крупногабаритный груз)</span>.</li>
-<li>Доставка до двери квартиры оплачивается отдельно.</li>
-</ul></div>
+<li>Доставка из г. Алматы в г. Астану оплачивается отдельно (ориентировочная стоимость — от 100&nbsp;000 до 150&nbsp;000&nbsp;₸ за крупногабаритный груз).</li>
+<li>Предложение действительно в течение 7 календарных дней с даты составления.</li>
+</ol>
 
-<div class="valid"><span>Предложение действительно в течение 7 дней с даты составления.</span><span>15.12 — 22.12.2026</span></div>
+<div class="foot"><b>ИП Aneli Interiors</b><span>15.12.2026</span></div>
 </div></body></html>
