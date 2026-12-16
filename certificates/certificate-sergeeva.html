@@ -107,29 +107,32 @@ html,body{width:210mm;height:297mm}
 body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:lining-nums}
 .sheet{position:relative;width:210mm;height:297mm;overflow:hidden;color:var(--ink);
   background:radial-gradient(120% 90% at 50% 38%, #f3ebdd 0%, #efe5d5 60%, #e9ddca 100%)}
-.frame{position:absolute;inset:11mm;border:.18mm solid var(--ink)}
-.frame::after{content:"";position:absolute;inset:1.6mm;border:.12mm solid var(--line)}
-.wrap{position:absolute;inset:30mm 30mm 27mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.frame{position:absolute;inset:0;width:210mm;height:297mm}
+.wrap{position:absolute;inset:32mm 26mm 30mm;display:flex;flex-direction:column;align-items:center;text-align:center}
 
 .serif{font-family:'Cormorant Garamond',serif;font-weight:400;color:var(--ink)}
-.cap{font-family:'Montserrat',sans-serif;font-weight:400;font-size:2.55mm;letter-spacing:.75mm;text-transform:uppercase;line-height:1.95;color:var(--ink)}
+.cap{font-family:'Montserrat',sans-serif;font-weight:400;font-size:3.25mm;letter-spacing:.8mm;text-transform:uppercase;line-height:1.95;color:var(--ink)}
 .grey{color:var(--soft)}
 
-.brand{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:5.2mm;letter-spacing:2.6mm;text-transform:uppercase;margin-right:-2.6mm;color:var(--ink)}
-.title{font-size:18mm;font-weight:400;letter-spacing:3.2mm;line-height:1;margin-right:-3.2mm}
-.name{font-size:12.5mm;font-style:italic;font-weight:400;line-height:1.1;letter-spacing:.1mm}
-.hr{width:.18mm;height:10mm;background:var(--ink)}
-.full{width:70mm;height:.18mm;background:var(--ink)}
+.brand{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:6.8mm;letter-spacing:3mm;text-transform:uppercase;margin-right:-3mm;color:var(--ink)}
+.title{font-size:20mm;font-weight:400;letter-spacing:2.4mm;line-height:1;margin-right:-2.4mm}
+.name{font-size:15mm;font-style:italic;font-weight:400;line-height:1.1;letter-spacing:.1mm}
+.hr{width:.18mm;height:12mm;background:var(--ink)}
+.full{width:90mm;height:.18mm;background:var(--ink)}
 
-.foot{width:100%;display:grid;grid-template-columns:1fr 34mm 1fr;gap:8mm;align-items:end;text-align:left}
-.foot .lineval{height:16mm;border-bottom:.18mm solid var(--ink);display:flex;align-items:flex-end;padding-bottom:1.5mm}
+.foot{width:100%;display:grid;grid-template-columns:1fr 30mm 1fr;gap:6mm;align-items:end;text-align:left}
+.foot .lineval{height:18mm;border-bottom:.18mm solid var(--ink);display:flex;align-items:flex-end;padding-bottom:1.5mm}
 .foot .cap{margin-top:2.5mm}
 .stamp{height:34mm;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
 <div class="sheet">
-  <div class="frame"></div>
+  <svg class="frame" viewBox="0 0 2100 2970" fill="none" stroke="#3a281d">
+    <rect x="80" y="80" width="1940" height="2810" stroke-width="5"/>
+    <rect x="104" y="104" width="1892" height="2762" stroke-width="1.6"/>
+    <path d="M190,140 H1910 A50,50 0 0 0 1960,190 V2780 A50,50 0 0 0 1910,2830 H190 A50,50 0 0 0 140,2780 V190 A50,50 0 0 0 190,140 Z" stroke-width="1.6"/>
+  </svg>
   <div class="wrap">
     <div class="brand">Aneli Interiors</div>
     <div class="cap grey" style="margin-top:2.5mm">Студия дизайна интерьера · Алматы</div>
@@ -137,12 +140,12 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-nume
     <div style="margin:auto 0;display:flex;flex-direction:column;align-items:center;width:100%">
     <div class="serif title">СЕРТИФИКАТ</div>
     <div class="cap grey" style="margin-top:5mm">о прохождении практикума по дизайну интерьера</div>
-    <div class="hr" style="margin-top:10mm"></div>
+    <div class="hr" style="margin-top:11mm"></div>
 
-    <div class="cap grey" style="margin-top:10mm">Настоящий сертификат подтверждает, что</div>
+    <div class="cap grey" style="margin-top:11mm">Настоящий сертификат подтверждает, что</div>
     <div class="serif name" style="margin-top:6mm">Сергеева Мария Сергеевна</div>
     <div class="full" style="margin-top:6mm"></div>
-    <div class="cap" style="margin-top:7mm">прошла практический курс<br>по комплектации проектов и авторскому надзору<br>длительностью 6 недель</div>
+    <div class="cap" style="margin-top:8mm">прошла практический курс<br>по комплектации проектов и авторскому надзору<br>длительностью 6 недель</div>
     </div>
 
     <div class="foot">
