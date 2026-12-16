@@ -124,7 +124,8 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-nume
 .foot{width:100%;display:grid;grid-template-columns:1fr 30mm 1fr;gap:6mm;align-items:end;text-align:left}
 .foot .lineval{height:18mm;border-bottom:.18mm solid var(--ink);display:flex;align-items:flex-end;padding-bottom:1.5mm}
 .foot .cap{margin-top:2.5mm}
-.stamp{height:34mm;display:flex;align-items:center;justify-content:center}
+.stamp{height:34mm;position:relative}
+.seal{position:absolute;width:42mm;height:42mm;left:50%;top:50%;transform:translate(-50%,-46%) rotate(-9deg);opacity:.9;mix-blend-mode:multiply}
 </style>
 </head>
 <body>
@@ -154,7 +155,30 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-nume
         <div class="lineval"><span class="cap">9 декабря 2026 г.</span></div>
         <div class="cap grey">Дата выдачи<br>г. Алматы</div>
       </div>
-      <div class="stamp"><span class="cap" style="color:rgba(58,40,29,.35)">М. П.</span></div>
+      <div class="stamp"><svg class="seal" viewBox="0 0 400 400">
+        <defs>
+          <path id="ro" d="M200,200 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"/>
+          <path id="ri" d="M200,200 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0"/>
+          <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="m"/>
+            <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.2 -0.55" result="ma"/>
+            <feComposite in="d" in2="ma" operator="in"/>
+          </filter>
+        </defs>
+        <g filter="url(#ink)" fill="#2a55a8" stroke="#2a55a8">
+          <circle cx="200" cy="200" r="194" fill="none" stroke-width="6"/>
+          <circle cx="200" cy="200" r="185" fill="none" stroke-width="1.8"/>
+          <circle cx="200" cy="200" r="139" fill="none" stroke-width="2.4"/>
+          <text font-family="Montserrat" font-weight="500" font-size="25" stroke="none">
+            <textPath href="#ro" textLength="992" lengthAdjust="spacing">ANELI INTERIORS ★ СТУДИЯ ДИЗАЙНА ИНТЕРЬЕРА ★ </textPath></text>
+          <text font-family="Montserrat" font-weight="500" font-size="19" stroke="none">
+            <textPath href="#ri" textLength="732" lengthAdjust="spacing">г. АЛМАТЫ ★ РЕСПУБЛИКА КАЗАХСТАН ★ </textPath></text>
+          <text x="200" y="200" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="54" letter-spacing="3" stroke="none">ANELI</text>
+          <text x="200" y="238" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="28" letter-spacing="4" stroke="none">INTERIORS</text>
+        </g>
+      </svg></div>
       <div style="text-align:right">
         <div class="lineval"></div>
         <div class="cap grey">Анель Ташбаева<br>Основатель студии</div>
