@@ -85,123 +85,60 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @page { size: A4 portrait; margin: 0; }
+:root{ --ink:#1c1c1c; --grey:#7d7d7d; --line:#c9c9c9; }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:210mm;height:297mm}
 body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:lining-nums}
-.sheet{position:relative;width:210mm;height:297mm;overflow:hidden;background:#f6f1e9;color:#1f1d1a}
-.bg{position:absolute;inset:0;width:100%;height:100%}
-.c{position:absolute;left:0;right:0;text-align:center}
-.sans{font-family:'Montserrat',sans-serif;font-weight:500;text-transform:uppercase;font-size:3.9mm;letter-spacing:.25mm;color:#2a2724}
-.gold{background:linear-gradient(100deg,#9c7a3c 0%,#d9b978 35%,#b28c48 60%,#e0c48c 80%,#a5813f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.title{font-family:'Cormorant',serif;font-weight:600;font-size:23mm;letter-spacing:.6mm;line-height:1;top:73mm}
-.sub{top:99mm;font-family:'Montserrat',sans-serif;font-weight:400;font-size:5.6mm;letter-spacing:1mm;text-transform:uppercase}
-.div{top:108mm;display:flex;justify-content:center}
-.l1{top:124mm}
-.name{top:142mm;display:flex;align-items:center;justify-content:center;gap:5mm}
-.name i{display:block;width:36mm;height:.25mm;background:#3a3631}
-.name span{font-family:'Great Vibes',cursive;font-size:12mm;line-height:1;padding:0 1mm 2mm}
-.l2{top:170mm}
-.course{top:184mm;margin:0 auto;left:34mm;right:34mm;border-bottom:.25mm solid #3a3631;padding-bottom:2mm;
-  font-family:'Cormorant',serif;font-weight:600;font-size:7.2mm;letter-spacing:.2mm}
-.dur{top:206mm}
-.dur b{font-weight:500;display:inline-block;min-width:34mm;border-bottom:.25mm solid #3a3631;margin:0 2mm;padding-bottom:.6mm}
-.foot{position:absolute;top:229mm;left:40mm;right:40mm;display:flex;justify-content:space-between}
-.fcol{width:40mm;text-align:center}
-.fval{height:8mm;display:flex;align-items:flex-end;justify-content:center;border-bottom:.25mm solid #3a3631;padding-bottom:1mm;
-  font-family:'Cormorant',serif;font-weight:600;font-size:5mm}
-.fcol .sans{margin-top:3mm}
-.fcol .note{font-family:'Montserrat',sans-serif;font-size:2.5mm;letter-spacing:.2mm;color:#8a7f70;margin-top:1.2mm}
-.brand{top:58.5mm;font-family:'Montserrat',sans-serif;font-weight:500;font-size:2.7mm;letter-spacing:1.4mm;text-transform:uppercase;color:#a5844a}
+.sheet{position:relative;width:210mm;height:297mm;background:#fff;color:var(--ink);overflow:hidden}
+.frame{position:absolute;inset:12mm;border:.2mm solid var(--ink)}
+.wrap{position:absolute;inset:30mm 28mm 26mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+/* type */
+.serif{font-family:'Cormorant',serif;font-weight:500;color:var(--ink)}
+.cap{font-family:'Montserrat',sans-serif;font-weight:400;font-size:2.8mm;letter-spacing:.7mm;text-transform:uppercase;line-height:1.8;color:var(--ink)}
+.grey{color:var(--grey)}
+
+.brand{font-family:'Montserrat',sans-serif;font-weight:500;font-size:3.6mm;letter-spacing:2mm;text-transform:uppercase;margin-right:-2mm}
+.title{font-size:19mm;letter-spacing:2mm;line-height:1;margin-right:-2mm}
+.name{font-size:11mm;line-height:1.1}
+.hr{width:18mm;height:.2mm;background:var(--ink)}
+.full{width:100%;height:.2mm;background:var(--line)}
+
+.foot{width:100%;display:grid;grid-template-columns:1fr 34mm 1fr;gap:8mm;align-items:end;text-align:left}
+.foot .lineval{height:16mm;border-bottom:.2mm solid var(--ink);display:flex;align-items:flex-end;padding-bottom:1.5mm}
+.foot .cap{margin-top:2.5mm}
+.stamp{height:34mm;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
 <div class="sheet">
-<svg class="bg" viewBox="0 0 2100 2970" preserveAspectRatio="none">
-  <defs>
-    <radialGradient id="paper" cx="45%" cy="45%" r="75%">
-      <stop offset="0" stop-color="#fbf8f3"/><stop offset=".7" stop-color="#f5efe5"/><stop offset="1" stop-color="#ece2d2"/>
-    </radialGradient>
-    <filter id="marble" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.0012 0.0028" numOctaves="4" seed="11" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.80  0 0 0 0 0.70  0 0 0 0 0.52  -9 0 9 0 0.02" result="a"/>
-      <feComponentTransfer in="a"><feFuncA type="table" tableValues="0 0 0 0.45 0 0 0 0 0 0 0.3 0 0 0"/></feComponentTransfer>
-      <feGaussianBlur stdDeviation="1.2"/>
-    </filter>
-    <filter id="glit" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 0.86  0 0 0 0 0.72  0 0 0 0 0.45  0 0 0 9 -6.2"/>
-    </filter>
-    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8a6a30"/><stop offset=".3" stop-color="#e6cb92"/><stop offset=".55" stop-color="#b38d47"/>
-      <stop offset=".8" stop-color="#f0dcae"/><stop offset="1" stop-color="#9a7538"/>
-    </linearGradient>
-    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2c2a28"/><stop offset=".5" stop-color="#151413"/><stop offset="1" stop-color="#262422"/>
-    </linearGradient>
-    <clipPath id="trB"><path d="M1510,0 C1700,70 1770,250 1890,390 C2000,520 2050,700 2100,810 L2100,0Z"/></clipPath>
-    <clipPath id="blB"><path d="M0,2020 C100,2150 160,2350 360,2530 C545,2695 690,2815 865,2970 L0,2970Z"/></clipPath>
-  </defs>
+  <div class="frame"></div>
+  <div class="wrap">
+    <div class="brand">Aneli Interiors</div>
+    <div class="cap grey" style="margin-top:2mm">Студия дизайна интерьера · Алматы</div>
 
-  <rect width="2100" height="2970" fill="url(#paper)"/>
-  <rect width="2100" height="2970" filter="url(#marble)" opacity=".6"/>
-  <rect x="48" y="48" width="2004" height="2874" fill="none" stroke="url(#g1)" stroke-width="3"/>
-  <rect x="62" y="62" width="1976" height="2846" fill="none" stroke="#cdb07a" stroke-width="1.2" opacity=".7"/>
+    <div style="margin:auto 0;display:flex;flex-direction:column;align-items:center;width:100%">
+    <div class="serif title">СЕРТИФИКАТ</div>
+    <div class="cap grey" style="margin-top:5mm">о прохождении практического курса</div>
+    <div class="hr" style="margin-top:9mm"></div>
 
-  <!-- top-right -->
-  <path d="M1380,0 C1600,50 1680,250 1820,420 C1950,580 2000,800 2100,960 L2100,0Z" fill="#1d1c1a"/>
-  <path d="M1450,0 C1650,60 1730,260 1860,410 C1980,550 2030,750 2100,890 L2100,0Z" fill="url(#g1)"/>
-  <path d="M1510,0 C1700,70 1770,250 1890,390 C2000,520 2050,700 2100,810 L2100,0Z" fill="url(#blk)"/>
-  <rect width="2100" height="2970" filter="url(#glit)" clip-path="url(#trB)" opacity=".55"/>
-  <path d="M1600,0 C1760,80 1820,250 1930,370 C2030,480 2070,640 2100,720" fill="none" stroke="url(#g1)" stroke-width="2.5" opacity=".8"/>
+    <div class="cap grey" style="margin-top:18mm">Настоящий сертификат подтверждает, что</div>
+    <div class="serif name" style="margin-top:7mm">Сергеева Мария Сергеевна</div>
+    <div class="full" style="margin-top:5mm"></div>
+    <div class="cap" style="margin-top:7mm">прошла практический курс<br>по комплектации проектов и авторскому надзору<br>длительностью 1,5 месяца</div>
+    </div>
 
-  <!-- bottom-left -->
-  <path d="M0,1860 C130,2010 210,2270 430,2470 C640,2660 820,2780 1020,2970 L0,2970Z" fill="#1d1c1a"/>
-  <path d="M0,1940 C115,2080 185,2310 395,2500 C590,2675 750,2800 940,2970 L0,2970Z" fill="url(#g1)"/>
-  <path d="M0,2020 C100,2150 160,2350 360,2530 C545,2695 690,2815 865,2970 L0,2970Z" fill="url(#blk)"/>
-  <rect width="2100" height="2970" filter="url(#glit)" clip-path="url(#blB)" opacity=".55"/>
-  <path d="M0,2130 C90,2240 140,2410 320,2570 C490,2720 620,2830 760,2970" fill="none" stroke="url(#g1)" stroke-width="2.5" opacity=".8"/>
-
-  <!-- laurel + monogram -->
-  <g transform="translate(1050,440)">
-    <g fill="url(#g1)" stroke="none">
-      <path d="M-40,90 C-150,80 -230,20 -270,-60" fill="none" stroke="url(#g1)" stroke-width="5"/>
-      <path d="M40,90 C150,80 230,20 270,-60" fill="none" stroke="url(#g1)" stroke-width="5"/>
-      <g id="lf">
-        <ellipse cx="-90" cy="62" rx="26" ry="9" transform="rotate(-35 -90 62)"/>
-        <ellipse cx="-95" cy="95" rx="26" ry="9" transform="rotate(25 -95 95)"/>
-        <ellipse cx="-150" cy="45" rx="26" ry="9" transform="rotate(-45 -150 45)"/>
-        <ellipse cx="-165" cy="78" rx="26" ry="9" transform="rotate(15 -165 78)"/>
-        <ellipse cx="-205" cy="10" rx="26" ry="9" transform="rotate(-60 -205 10)"/>
-        <ellipse cx="-228" cy="44" rx="26" ry="9" transform="rotate(0 -228 44)"/>
-        <ellipse cx="-245" cy="-35" rx="24" ry="8.5" transform="rotate(-75 -245 -35)"/>
-        <ellipse cx="-275" cy="-8" rx="24" ry="8.5" transform="rotate(-15 -275 -8)"/>
-        <ellipse cx="-272" cy="-80" rx="20" ry="8" transform="rotate(-80 -272 -80)"/>
-      </g>
-      <use href="#lf" transform="scale(-1,1)"/>
-    </g>
-    <text x="0" y="40" text-anchor="middle" font-family="Cormorant" font-weight="600" font-size="150" fill="url(#g1)">A</text>
-  </g>
-</svg>
-
-  <div class="c brand">Aneli Interiors · Алматы</div>
-  <div class="c title">СЕРТИФИКАТ</div>
-  <div class="c sub gold">о прохождении обучения</div>
-  <div class="c div"><svg width="96mm" height="4mm" viewBox="0 0 960 40">
-    <defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#c9a865" stop-opacity="0"/><stop offset=".2" stop-color="#c9a865"/><stop offset=".8" stop-color="#c9a865"/><stop offset="1" stop-color="#c9a865" stop-opacity="0"/></linearGradient></defs>
-    <rect x="0" y="19" width="960" height="2" fill="url(#dg)"/>
-    <rect x="466" y="6" width="28" height="28" transform="rotate(45 480 20)" fill="#f6f1e9" stroke="#b8975a" stroke-width="2.5"/>
-    <circle cx="446" cy="20" r="4" fill="#b8975a"/><circle cx="514" cy="20" r="4" fill="#b8975a"/>
-  </svg></div>
-
-  <div class="c sans l1">Настоящий сертификат подтверждает, что</div>
-  <div class="c name"><i></i><span class="gold">Сергеева Мария</span><i></i></div>
-  <div class="c sans l2">успешно прошла обучение по курсу</div>
-  <div class="c course">Комплектация проектов и авторский надзор</div>
-  <div class="c sans dur">Длительностью <b>1,5 месяца</b></div>
-
-  <div class="foot">
-    <div class="fcol"><div class="fval">9 декабря 2026</div><div class="sans">Дата</div></div>
-    <div class="fcol"><div class="fval"></div><div class="sans">Подпись</div><div class="note">Анель Ташбаева</div></div>
+    <div class="foot">
+      <div>
+        <div class="lineval"><span class="cap">9 декабря 2026 г.</span></div>
+        <div class="cap grey">Дата выдачи<br>г. Алматы</div>
+      </div>
+      <div class="stamp"><span class="cap" style="color:#c4c4c4">М. П.</span></div>
+      <div style="text-align:right">
+        <div class="lineval"></div>
+        <div class="cap grey">Анель Ташбаева<br>Основатель студии</div>
+      </div>
+    </div>
   </div>
 </div>
 </body>
