@@ -117,7 +117,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-nume
 
 .brand{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:7.6mm;letter-spacing:3mm;text-transform:uppercase;margin-right:-3mm;color:var(--ink)}
 .title{font-size:20mm;font-weight:400;letter-spacing:2.4mm;line-height:1;margin-right:-2.4mm}
-.name{font-size:15mm;font-style:italic;font-weight:400;line-height:1.1;letter-spacing:.1mm}
+.name{white-space:nowrap;font-size:15mm;font-style:italic;font-weight:400;line-height:1.1;letter-spacing:.1mm}
 .hr{width:.18mm;height:12mm;background:var(--ink)}
 .full{width:90mm;height:.18mm;background:var(--ink)}
 
@@ -186,5 +186,6 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-nume
     </div>
   </div>
 </div>
+<script>(function(){var n=document.querySelector('.name');var max=n.parentElement.clientWidth*0.95;var fs=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max&&fs>20){fs-=0.5;n.style.fontSize=fs+'px';}})();</script>
 </body>
 </html>
